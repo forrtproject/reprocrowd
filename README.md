@@ -1,51 +1,47 @@
 # ReproCrowd
 
-A crowdsourced platform for numerical reproductions. Researchers who care about the numerical
-reproducibility of a paper in their field find a reprocheck prompt, feed it to the LLM they
-already use, and submit a standardized report. The report is reviewed and signed by a human and
-then shared with the field and fed into FLoRA with an AI tag.
+This repository hosts the public ReproCrowd website on GitHub Pages. Researchers can
+use the [desktop app](https://github.com/forrtproject/reprocrowd-app) to check selected
+results by running the original code or recreating an analysis from the methods and data.
 
-A ReproCrowd report **checks computational reproducibility** - a numerical/computational
-outcome, not a robustness test. It never rules on whether the science is correct.
+## Publishing a reproduction
 
-This repository hosts the public website (GitHub Pages) for ReproCrowd.
+Before sharing, check the paper and version, permission to share the results and included
+files, and whether the report discloses material changes. For a local copy of a paper,
+the app records permission to share the results. Permission to redistribute the source
+files is separate.
+
+When publishing on Zenodo through the app, the responsible submitter supplies an ORCID iD.
+The app checks the iD’s format and check digit. The submitter does not sign in to ORCID or
+certify that a person reviewed each output. A GitHub pilot identifies the submitter by
+GitHub account and is labelled unreviewed. Neither route automatically lists the record
+in FLoRA. See the [app’s publication rules](https://github.com/forrtproject/reprocrowd-app/blob/main/docs/contracts.md#publication-responsible-submitter-and-paper-source)
+and the [discussion of indexing and disputes](https://github.com/forrtproject/reprocrowd-app/issues/196).
 
 ## Website
 
-- `index.html` - what ReproCrowd is, the prompt, a submission + sign-off flow, and a searchable
-  reproductions table linked to the [FLoRA Replication Atlas](https://forrt.org/flora-replication-atlas).
-  The page is split into four tabs: **How it works** (what it is and the workflow),
-  **Download** (link to the latest desktop-app release), **Database** (the reproductions table and
-  filters), and **About** (creators, recommended citation and version). The workflow is rendered as
-  a Mermaid flowchart (no build step; Mermaid is loaded from a CDN).
-- `logos/` - the creator logos shown in the footer (Institute for Replication, Münster Center for
-  Open Science, FORRT).
-- `prompt.txt` - the exact certification prompt (the copy button reads this file).
-- `crowd-repro/RULEPACK-v1.1.0.md` - the current rule pack (v1.0.0 is kept for older reports), hosted here so the prompt's link resolves.
-- `schemas/` - the `certificate.schema.json` and `flora-entry.schema.json` used to validate a bundle.
-- `model-gating/` - Part 2 planning: which models' reproductions enter FLoRA, and the proposed
-  30-paper gold benchmark (not part of the website).
-- `scripts/validate_bundle.py` - checks a bundle for completeness (required artefacts, valid JSON,
-  program inventory) and signature (SIGN-OFF.md filled in). Used by the ingest workflow.
-- `.github/workflows/ingest-submission.yml` - when an issue is labelled `submission`, it downloads
-  the attached zip, validates it, and commits it under `certifications/<slug>/`.
-- `css/style.css`, `js/app.js` - styling and interactivity. The upload validates the
-  self-reproducible bundle, collects a sign-off, and guides the user through saving the folder on
-  GitHub as a pull request (the site itself is static; pushing happens via the shown git commands).
-- `data/reproductions.json` - seed rows for the reproductions table.
-- `hex-sticker.png` - the ReproCrowd hex sticker (transparent background, cropped from `logo.png`).
-- `logo.png` - the full source logo.
+- `index.html` contains How it works, Download, Database and About. The workflow describes
+  app development on the main branch. Download links to the latest published release.
+- `css/style.css` and `js/app.js` provide styling, navigation and table interactions.
+- `data/reproductions.json` contains fictitious records for the database demonstration.
+- `logos/`, `hex-sticker.png`, `hex-sticker-animated.gif` and `logo.png` supply images.
 
-The prompt carries a version line (`Prompt version: 0.1.2`). Every commit that modifies the prompt
-(`prompt.txt` and the inline copy in `index.html`) bumps the third number (the patch), e.g.
-`0.1.0` → `0.1.1`.
+Serve the repository over HTTP to test the page locally. No build is needed.
 
-## The workflow
+## Separate certificate workflow
 
-The prompt, rule pack, and output format for a reproduction live in the companion
-[`reprocrowd` package](https://github.com/LukasRoeseler/reprocrowd) (`PROMPT.md`,
-`RULES.md`, `WORKFLOW.md`, `crowd-repro/RULEPACK-v1.0.0.md`, `certificate.schema.json`,
-`flora-entry.schema.json`, `SIGN-OFF.md`).
+The files below describe the certificate bundle workflow. Its signature requirements
+apply to that format. The desktop app produces a [different archive](https://github.com/forrtproject/reprocrowd-app/blob/main/docs/contracts.md#shareable-archives).
+
+- `prompt.txt` is the versioned reproduction prompt. Bump its patch version when
+  changing it. The app’s [interpretation template](https://github.com/forrtproject/reprocrowd-app/blob/main/backend/src/reprocrowd/prompts/interpretation.md)
+  serves a different purpose. It explains a comparison that has already run.
+- `crowd-repro/RULEPACK-v1.1.0.md` is the rule pack. Version 1.0.0 remains available for older reports.
+- `schemas/` contains the certificate and FLoRA entry schemas.
+- `scripts/validate_bundle.py` checks the bundle, including the program inventory and `SIGN-OFF.md`.
+- `.github/workflows/ingest-submission.yml` handles issues labelled `submission`. It validates
+  the attached ZIP before committing a passing certificate under `certifications/<slug>/`.
+- `model-gating/` holds proposals for model eligibility and benchmarking.
 
 ## Licence
 
